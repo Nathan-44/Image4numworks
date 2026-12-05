@@ -85,6 +85,8 @@ pub fn simple_noalpha_converter(image: DynamicImage, vec: &mut Vec<u8>) {
         }
     }
 }
+
+/// Structs that represnt rectangles of pixels
 #[derive(Clone, Copy)]
 struct Rect {
 	x: u16,
@@ -105,11 +107,13 @@ impl Rect {
         }
 	}
 
+    /// Add one to the rectangles's width
     fn up_width(mut self) -> Self{
         self.width += 1;
         self
     }
 
+    /// Return an array that contain the informations about the rectangle
     fn to_le_bytes(&self) -> [u8; 10] {
         let mut bytes  = [0; 10];
 
@@ -137,46 +141,49 @@ impl Rect {
     }
 }
 
-pub fn prototype_row(image: DynamicImage, vec: &mut Vec<u8>) {
-    // Get image's size
+pub fn prototype_row_converter(image: DynamicImage, vec: &mut Vec<u8>) {
+    // Get the image dimensions
     let width = image.width();
     let height = image.height();
 	
+    // Mutable variable useful later
 	let mut current_color: i32 = -1;
 	let mut is_init = false;
 	let mut current_rect:Option<Rect> = None;
 
-	// Temp vec
+	// Temporary vector - not useful yet
 	let mut temp: Vec<Rect> = vec!();
 
     // Iter over each pixel
     for y in 0..height {
         for x in 0..width {
+
             // Get the pixel and the color
             let pix = image.get_pixel(x, y);
             let color = rgb888_to_rgb565(pix);
 
-            // New rect
+            // Create a new rect if there isn't one already
             if !is_init  && pix.0[3] != 0 {
                 is_init = true;
                 current_color = color as i32;
                 current_rect = Some(Rect::new(x as u16, y as u16, color));
             }
 
-            // Extend rect
             else if pix.0[3] != 0 {
+                // If the color is the same, the rectangle's width is increased
                 if color == current_color as u16 {
                     let r = current_rect.unwrap().up_width();
                     current_rect = Some(r);
                 }
+                // Otherwise, the rectangle is saved and another one is created
                 else {
                     temp.push(current_rect.unwrap());
                     current_rect = Some(Rect::new(x as u16, y as u16, color));
                     current_color = color as i32;
                 }
-                continue;
             }
 
+            // If the pixel is transparent, the rectangle is saved
             else {
                 if let Some(r) = current_rect {
                     temp.push(r);
@@ -185,6 +192,7 @@ pub fn prototype_row(image: DynamicImage, vec: &mut Vec<u8>) {
                 is_init = false;
             }
         }
+        // The rectangle is saved and the variables are reseted
         if let Some(rect) = current_rect {
             temp.push(rect);
         }

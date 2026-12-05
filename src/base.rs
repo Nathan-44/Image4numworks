@@ -29,7 +29,7 @@ pub fn file_to_num_image(file_path: &str, format: NumImageFormat) -> Result<Vec<
         NumImageFormat::Simple => converter::simple_converter(image_decode, &mut image_num),
         NumImageFormat::Simple2 => converter::simple2_converter(image_decode, &mut image_num),
         NumImageFormat::SimpleWhithoutAlpha => converter::simple_noalpha_converter(image_decode, &mut image_num),
-        NumImageFormat::PrototypeRow => converter::prototype_row(image_decode, &mut image_num),
+        NumImageFormat::PrototypeRow => converter::prototype_row_converter(image_decode, &mut image_num),
     }
 
     Ok(image_num)
