@@ -6,6 +6,7 @@ pub enum NumImageFormat {
     Simple = 0,
     Simple2 = 1,
     SimpleWhithoutAlpha = 2,
+    PrototypeRow = 3,
 }
 
 /// Numworks calculator support only RGB 565

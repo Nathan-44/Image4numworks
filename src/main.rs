@@ -12,6 +12,7 @@ fn main() {
         eprintln!(" -`1` : Simple mode - use a flag for transparent pixels");
         eprintln!(" -`2` : Simple2 mode - use a reserved color for transparent pixels (default mode)");
         eprintln!(" -`3` : SimpleWhithoutAlpha mode - no transparent pixels");
+        eprintln!(" -`4` : PrototypeRow mode - stored as rect of row");
         process::exit(1);
     }
 
@@ -52,6 +53,7 @@ fn parse_args(args: &[String]) -> Config {
             "1" => NumImageFormat::Simple,
             "2" => NumImageFormat::Simple2,
             "3" => NumImageFormat::SimpleWhithoutAlpha,
+            "4" => NumImageFormat::PrototypeRow,
             _ => {
                 println!("Unsupported mode, use Simple2 mode.");
                 NumImageFormat::Simple2
@@ -68,6 +70,7 @@ fn parse_args(args: &[String]) -> Config {
             "1" => NumImageFormat::Simple,
             "2" => NumImageFormat::Simple2,
             "3" => NumImageFormat::SimpleWhithoutAlpha,
+            "4" => NumImageFormat::PrototypeRow,
             _ => {
                 println!("Unsupported mode, use Simple2 mode.");
                 NumImageFormat::Simple2
