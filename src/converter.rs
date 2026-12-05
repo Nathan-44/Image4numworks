@@ -85,7 +85,7 @@ pub fn simple_noalpha_converter(image: DynamicImage, vec: &mut Vec<u8>) {
         }
     }
 }
-
+#[derive(Clone, Copy)]
 struct Rect {
 	x: u16,
 	y: u16,
@@ -185,9 +185,11 @@ pub fn prototype_row(image: DynamicImage, vec: &mut Vec<u8>) {
                 is_init = false;
             }
         }
-    }
-    if let Some(r) = current_rect {
-        temp.push(r);
+        if let Some(rect) = current_rect {
+            temp.push(rect);
+        }
+        current_rect = None;
+        is_init = false;
     }
 
     // Append rect to the vec
