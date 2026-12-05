@@ -4,7 +4,7 @@ use std::fs;
 use image::ImageReader;
 
 use super::NumImageFormat;
-use super::pixels_to_vec::pixels_to_vec;
+use super::converter;
 
 
 pub fn file_to_num_image(file_path: &str, format: NumImageFormat) -> Result<Vec<u8>, Box<dyn Error>> {
@@ -26,7 +26,9 @@ pub fn file_to_num_image(file_path: &str, format: NumImageFormat) -> Result<Vec<
 
     // Add pixels
     match format {
-        NumImageFormat::Simple => pixels_to_vec(image_decode, &mut image_num),
+        NumImageFormat::Simple => converter::simple_converter(image_decode, &mut image_num),
+        NumImageFormat::Simple2 => converter::simple2_converter(image_decode, &mut image_num),
+        NumImageFormat::SimpleWhithoutAlpha => converter::simple_noalpha_converter(image_decode, &mut image_num),
     }
 
     Ok(image_num)

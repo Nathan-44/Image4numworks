@@ -1,7 +1,7 @@
 mod base;
 pub use crate::base::*;
 
-mod pixels_to_vec;
+mod converter;
 
 mod common;
 pub use crate::common::*;
